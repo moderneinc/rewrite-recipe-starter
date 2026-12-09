@@ -79,6 +79,8 @@ For Maven, add a `codegenome` server matching the repository id in `pom.xml` to 
   * [EqualsAvoidsNullTest](./src/test/java/com/yourorg/EqualsAvoidsNullTest.java) - A test class for the `EqualsAvoidsNull` recipe.
 * [AssertEqualsToAssertThat](./src/main/java/com/yourorg/AssertEqualsToAssertThat.java) - An imperative Java recipe that replaces JUnit's `assertEquals` with AssertJ's `assertThat`, to show how to handle classpath dependencies.
   * [AssertEqualsToAssertThatTest](./src/test/java/com/yourorg/AssertEqualsToAssertThatTest.java) - A test class for the `AssertEqualsToAssertThat` recipe.
+* [MockitoAnyObjectToAny](./src/main/java/com/yourorg/MockitoAnyObjectToAny.java) - An imperative Java recipe whose `JavaTemplate` compiles against Mockito 5, while the code it changes compiles against Mockito 1; see [multiple versions of a dependency](#multiple-versions-of-a-dependency).
+  * [MockitoAnyObjectToAnyTest](./src/test/java/com/yourorg/MockitoAnyObjectToAnyTest.java) - A test class for the `MockitoAnyObjectToAny` recipe, parsing against either major version of Mockito.
 * [AppendToReleaseNotes](./src/main/java/com/yourorg/AppendToReleaseNotes.java) - A ScanningRecipe that appends a message to the release notes of a project.
   * [AppendToReleaseNotesTest](./src/test/java/com/yourorg/AppendToReleaseNotesTest.java) - A test class for the `AppendToReleaseNotes` recipe.
 * [FindSpringBeans](./src/main/java/com/yourorg/FindSpringBeans.java) - A recipe that demonstrates how to use Traits to produce a data table on Spring `@Bean`s in a project.
@@ -95,6 +97,30 @@ For Maven, add a `codegenome` server matching the repository id in `pom.xml` to 
   * [UseModernCharacterChecksTest.kt](./src/test/kotlin/com/yourorg/UseModernCharacterChecksTest.kt) - Shows that a recipe targeting a Java API rewrites both Kotlin and Java sources.
 * [FindPrintlnOutsideMain.kt](./src/main/kotlin/com/yourorg/FindPrintlnOutsideMain.kt) - The imperative side of the same DSL: a `kotlin { visitMethodInvocation { } }` scope with cursor access, guarded by a `check(usesMethod(...), ...)` precondition.
   * [FindPrintlnOutsideMainTest.kt](./src/test/kotlin/com/yourorg/FindPrintlnOutsideMainTest.kt) - A test class for the `FindPrintlnOutsideMain` recipe.
+
+### Multiple versions of a dependency
+
+Migration recipes often need several major versions of the same library: the old one to parse the
+code being migrated, and the new one for the `JavaTemplate` that writes the replacement. A build
+resolves only one version of each library, so neither belongs on the classpath. Instead, both builds
+can write their public API to a TypeTable at `src/main/resources/META-INF/rewrite/classpath.tsv.gz`,
+which ships inside the recipe jar. Then pick a version by its `artifactId-version` prefix:
+
+```java
+JavaParser.fromJavaVersion().classpathFromResources(ctx, "mockito-core-1")
+```
+
+List the libraries in `recipeDependencies` in `build.gradle.kts` and in the `typetable` profile in
+`pom.xml`, then regenerate the TypeTable with either of:
+
+```bash
+./gradlew createTypeTable
+./mvnw generate-resources -Ptypetable
+```
+
+`classpathFromResources` only loads the artifacts you name, so also name any transitive dependency
+a test or template needs. See [using multiple versions of a library in a project](https://docs.openrewrite.org/authoring-recipes/multiple-versions)
+for more.
 
 ### Kotlin recipes
 
