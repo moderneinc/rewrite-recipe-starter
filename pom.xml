@@ -321,4 +321,40 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!--
+            Libraries that recipes and tests parse against without them being on the classpath, which
+            allows several major versions of the same library side by side. Run the following after a
+            change to regenerate src/main/resources/META-INF/rewrite/classpath.tsv.gz, and keep this list
+            in sync with `recipeDependencies` in build.gradle.kts:
+            ./mvnw generate-resources -Ptypetable
+        -->
+        <profile>
+            <id>typetable</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.openrewrite.maven</groupId>
+                        <artifactId>rewrite-maven-plugin</artifactId>
+                        <configuration>
+                            <recipeArtifactCoordinates>
+                                org.jspecify:jspecify:1.0.0,
+                                org.mockito:mockito-core:1.10.19,
+                                org.mockito:mockito-core:5.25.0
+                            </recipeArtifactCoordinates>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>typetable</goal>
+                                </goals>
+                                <phase>generate-resources</phase>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

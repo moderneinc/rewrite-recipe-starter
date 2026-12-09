@@ -41,8 +41,15 @@ require(
             "https://artifacts.codegenomeproject.org/maven"
 }
 
+// Libraries that recipes and tests parse against without them being on the classpath, which allows
+// several major versions of the same library side by side. Run `./gradlew createTypeTable` after a
+// change to regenerate src/main/resources/META-INF/rewrite/classpath.tsv.gz, and keep this list in
+// sync with the `typetable` profile in pom.xml. Pick an entry with, e.g.
+// `JavaParser.fromJavaVersion().classpathFromResources(ctx, "mockito-core-1")`.
 recipeDependencies {
     parserClasspath("org.jspecify:jspecify:1.0.0")
+    parserClasspath("org.mockito:mockito-core:1.10.19")
+    parserClasspath("org.mockito:mockito-core:5.25.0")
 }
 
 dependencies {
