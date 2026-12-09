@@ -119,8 +119,7 @@ List the libraries in `recipeDependencies` in `build.gradle.kts` and in the `typ
 ```
 
 `classpathFromResources` only loads the artifacts you name, so also name any transitive dependency
-a test or template needs. The Maven goal writes transitive dependencies to the TypeTable as well,
-whereas with Gradle you add them to `recipeDependencies` yourself. See [using multiple versions of a library in a project](https://docs.openrewrite.org/authoring-recipes/multiple-versions)
+a test or template needs. See [using multiple versions of a library in a project](https://docs.openrewrite.org/authoring-recipes/multiple-versions)
 for more.
 
 ### Kotlin recipes
