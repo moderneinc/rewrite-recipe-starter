@@ -17,7 +17,7 @@ Issues found in test code that may cause flakiness, silent failures, or maintena
 | Source path | Path to the test source file. |
 | Class name | Fully qualified class name of the test class. |
 | Method name | Test method name, if the issue is method-level. Null for class-level issues. |
-| Issue type | Category of the issue: static wait, shared mutable state, unmocked http, unmocked db, unmocked network, java assert in test, swallowed exception, missing assertion, hardcoded date, timing assertion, hardcoded port/path, missing annotation, skipped without reason, broad matcher, ignored error, deprecated test api, magic number, poor test name, prototype mutation, empty catch. |
+| Issue type | Category of the issue: static wait, shared mutable state, unmocked http, unmocked db, unmocked network, java assert in test, swallowed exception, missing assertion, hardcoded date, timing assertion, hardcoded port/path, missing annotation, skipped without reason, broad matcher, ignored error, deprecated test api, magic number, poor test name, prototype mutation, empty catch, xfail without strict, assert on tuple, unspecced mock. |
 | Severity | Issue severity: high, medium, or low. |
 | Language | Source language: java, javascript, or python. |
 | Evidence | What was found, why it matters, and how to fix it. |

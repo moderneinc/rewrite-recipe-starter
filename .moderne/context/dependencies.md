@@ -10,18 +10,18 @@ Complete dependency tree including transitive dependencies. Use this to understa
 
 **File:** [`dependency-list-report.csv`](dependency-list-report.csv)
 
-Lists all Gradle and Maven dependencies
+Lists all Gradle and Maven dependencies.
 
 | Column | Description |
 |--------|-------------|
 | Build tool | The build tool used to manage dependencies (Gradle or Maven). |
-| Path | Path to the build file declaring the dependency |
-| Group id | The Group ID of the Gradle project or Maven module requesting the dependency. |
-| Artifact id | The Artifact ID of the Gradle project or Maven module requesting the dependency. |
+| Path | Path to the build file declaring the dependency. |
+| Group ID | The Group ID of the Gradle project or Maven module requesting the dependency. |
+| Artifact ID | The Artifact ID of the Gradle project or Maven module requesting the dependency. |
 | Version | The version of Gradle project or Maven module requesting the dependency. |
-| Dependency group id | The Group ID of the dependency. |
-| Dependency artifact id | The Artifact ID of the dependency. |
+| Dependency group ID | The Group ID of the dependency. |
+| Dependency artifact ID | The Artifact ID of the dependency. |
 | Dependency version | The version of the dependency. |
-| Direct Dependency | When `true` the project directly depends on the dependency. When `false` the project depends on the dependency transitively through at least one direct dependency. |
+| Direct dependency | When `true` the project directly depends on the dependency. When `false` the project depends on the dependency transitively through at least one direct dependency. |
 | Resolution failure | The reason why the dependency could not be resolved. Blank when resolution was not attempted. |
 

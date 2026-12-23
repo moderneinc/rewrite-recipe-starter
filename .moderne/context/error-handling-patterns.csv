@@ -1,0 +1,2 @@
+Source path,Class name,Method name,Pattern type,Exception types,Handling strategy,Logging framework,Log level
+src/test/java/com/yourorg/DevCenterTest.java,com.yourorg.DevCenterTest,valid,throws-declaration,Exception,propagate,,

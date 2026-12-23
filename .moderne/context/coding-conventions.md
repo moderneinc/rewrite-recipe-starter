@@ -2,7 +2,7 @@
 
 ## Naming patterns, import organization, and coding style
 
-Detected coding conventions including naming patterns (class suffixes, method prefixes), import organization, and documentation coverage. Use this to write code that matches the existing style of the codebase.
+Detected coding conventions including naming patterns (class suffixes, method prefixes), import organization, and documentation coverage. Use this to write code that matches the existing style of the codebase. For JavaScript and TypeScript, styling and data-fetching rows name the libraries in use, and exports, file-naming and test-placement rows are rules to follow (the frequency says how many files do).
 
 ## Data Tables
 

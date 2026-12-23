@@ -17,7 +17,7 @@ Detected code smells including God Class, Feature Envy, and Data Class with seve
 | Source path | The path to the source file containing the smell. |
 | Class name | The fully qualified name of the class. |
 | Method name | The method name, if the smell is method-level (e.g., Feature Envy). Null for class-level smells. |
-| Smell type | The type of code smell: GOD_CLASS, FEATURE_ENVY, or DATA_CLASS. |
+| Smell type | The type of code smell: GOD_CLASS, FEATURE_ENVY, or DATA_CLASS; for Python also MUTABLE_DEFAULT_ARGUMENT, LONG_PARAMETER_LIST, DEEP_NESTING, LONG_FUNCTION, WILDCARD_IMPORT, BLOCKING_CALL_IN_ASYNC, FIRE_AND_FORGET_TASK or GATHER_WITHOUT_RETURN_EXCEPTIONS. |
 | Severity | Severity based on how far metrics exceed thresholds: LOW, MEDIUM, HIGH, or CRITICAL. |
 | Evidence | The metric values that triggered detection, e.g., 'WMC=52, TCC=0.21, ATFD=8'. |
 
