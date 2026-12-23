@@ -22,30 +22,30 @@ class BootstrapIntoApplicationTest implements RewriteTest {
     void mergeWithExistingApplication() {
         JavaSourceSet main = JavaSourceSet.build("main", List.of());
         rewriteRun(
-          yaml(
-            //language=yaml
-            """
-              spring:
-                application:
-                  name: "foo"
-              """,
-            spec -> spec.path("bootstrap.yml").markers(main)
-          ),
-          yaml(
-            //language=yaml
-            """
-              spring:
-                foo: bar
-              """,
-            //language=yaml
-            """
-              spring:
-                foo: bar
-                application:
-                  name: "foo"
-              """,
-            spec -> spec.path("application.yml").markers(main)
-          )
+                yaml(
+                        //language=yaml
+                        """
+                                spring:
+                                  application:
+                                    name: "foo"
+                                """,
+                        spec -> spec.path("bootstrap.yml").markers(main)
+                ),
+                yaml(
+                        //language=yaml
+                        """
+                                spring:
+                                  foo: bar
+                                """,
+                        //language=yaml
+                        """
+                                spring:
+                                  foo: bar
+                                  application:
+                                    name: "foo"
+                                """,
+                        spec -> spec.path("application.yml").markers(main)
+                )
         );
     }
 
@@ -55,26 +55,26 @@ class BootstrapIntoApplicationTest implements RewriteTest {
         // These are added during the parsing of real projects, but must be explicitly added to tests
         JavaSourceSet main = JavaSourceSet.build("main", List.of());
         rewriteRun(
-          yaml(
-            //language=yaml
-            """
-              spring:
-                application:
-                  name: "foo"
-              """,
-            spec -> spec.path("bootstrap.yml").markers(main)
-          ),
-          // Use "null" as the "before" argument to assert that the recipe creates a file
-          yaml(
-            doesNotExist(),
-            //language=yaml
-            """
-              spring:
-                application:
-                  name: "foo"
-              """,
-            spec -> spec.path("application.yml")
-          )
+                yaml(
+                        //language=yaml
+                        """
+                                spring:
+                                  application:
+                                    name: "foo"
+                                """,
+                        spec -> spec.path("bootstrap.yml").markers(main)
+                ),
+                // Use "null" as the "before" argument to assert that the recipe creates a file
+                yaml(
+                        doesNotExist(),
+                        //language=yaml
+                        """
+                                spring:
+                                  application:
+                                    name: "foo"
+                                """,
+                        spec -> spec.path("application.yml")
+                )
         );
     }
 
@@ -82,27 +82,27 @@ class BootstrapIntoApplicationTest implements RewriteTest {
     void deleteOldBootstrap() {
         JavaSourceSet main = JavaSourceSet.build("main", List.of());
         rewriteRun(
-          spec -> spec.recipe(new BootstrapIntoApplication(true)),
-          yaml(
-            //language=yaml
-            """
-              spring:
-                application:
-                  name: "foo"
-              """,
-            doesNotExist(),
-            spec -> spec.path("bootstrap.yml").markers(main)
-          ),
-          yaml(
-            doesNotExist(),
-            //language=yaml
-            """
-              spring:
-                application:
-                  name: "foo"
-              """,
-            spec -> spec.path("application.yml")
-          )
+                spec -> spec.recipe(new BootstrapIntoApplication(true)),
+                yaml(
+                        //language=yaml
+                        """
+                                spring:
+                                  application:
+                                    name: "foo"
+                                """,
+                        doesNotExist(),
+                        spec -> spec.path("bootstrap.yml").markers(main)
+                ),
+                yaml(
+                        doesNotExist(),
+                        //language=yaml
+                        """
+                                spring:
+                                  application:
+                                    name: "foo"
+                                """,
+                        spec -> spec.path("application.yml")
+                )
         );
     }
 }

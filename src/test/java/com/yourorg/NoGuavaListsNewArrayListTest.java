@@ -33,99 +33,99 @@ class NoGuavaListsNewArrayListTest implements RewriteTest {
     public void defaults(RecipeSpec spec) {
         // Note how we directly instantiate the recipe class here
         spec.recipe(new NoGuavaListsNewArrayList())
-          .parser(JavaParser.fromJavaVersion()
-            .logCompilationWarningsAndErrors(true)
-            // The before/after examples are using Guava classes, so we need to add the Guava library to the classpath
-            .classpath("guava"));
+                .parser(JavaParser.fromJavaVersion()
+                        .logCompilationWarningsAndErrors(true)
+                        // The before/after examples are using Guava classes, so we need to add the Guava library to the classpath
+                        .classpath("guava"));
     }
 
     @DocumentExample
     @Test
     void replaceWithNewArrayList() {
         rewriteRun(
-          // There is an overloaded version or rewriteRun that allows the RecipeSpec to be customized specifically
-          // for a given test. In this case, the parser for this test is configured to not log compilation warnings.
-          spec -> spec
-            .parser(JavaParser.fromJavaVersion()
-              .logCompilationWarningsAndErrors(false)
-              .classpath("guava")),
-          // language=java
-          java(
-            """
-              import com.google.common.collect.*;
+                // There is an overloaded version or rewriteRun that allows the RecipeSpec to be customized specifically
+                // for a given test. In this case, the parser for this test is configured to not log compilation warnings.
+                spec -> spec
+                        .parser(JavaParser.fromJavaVersion()
+                                .logCompilationWarningsAndErrors(false)
+                                .classpath("guava")),
+                // language=java
+                java(
+                        """
+                                import com.google.common.collect.*;
 
-              import java.util.List;
+                                import java.util.List;
 
-              class Test {
-                  List<Integer> cardinalsWorldSeries = Lists.newArrayList();
-              }
-              """,
-            """
-              import java.util.ArrayList;
-              import java.util.List;
+                                class Test {
+                                    List<Integer> cardinalsWorldSeries = Lists.newArrayList();
+                                }
+                                """,
+                        """
+                                import java.util.ArrayList;
+                                import java.util.List;
 
-              class Test {
-                  List<Integer> cardinalsWorldSeries = new ArrayList<>();
-              }
-              """
-          )
+                                class Test {
+                                    List<Integer> cardinalsWorldSeries = new ArrayList<>();
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void replaceWithNewArrayListIterable() {
         rewriteRun(
-          // language=java
-          java(
-            """
-              import com.google.common.collect.*;
+                // language=java
+                java(
+                        """
+                                import com.google.common.collect.*;
 
-              import java.util.Collections;
-              import java.util.List;
+                                import java.util.Collections;
+                                import java.util.List;
 
-              class Test {
-                  List<Integer> l = Collections.emptyList();
-                  List<Integer> cardinalsWorldSeries = Lists.newArrayList(l);
-              }
-              """,
-            """
-              import java.util.ArrayList;
-              import java.util.Collections;
-              import java.util.List;
+                                class Test {
+                                    List<Integer> l = Collections.emptyList();
+                                    List<Integer> cardinalsWorldSeries = Lists.newArrayList(l);
+                                }
+                                """,
+                        """
+                                import java.util.ArrayList;
+                                import java.util.Collections;
+                                import java.util.List;
 
-              class Test {
-                  List<Integer> l = Collections.emptyList();
-                  List<Integer> cardinalsWorldSeries = new ArrayList<>(l);
-              }
-              """
-          )
+                                class Test {
+                                    List<Integer> l = Collections.emptyList();
+                                    List<Integer> cardinalsWorldSeries = new ArrayList<>(l);
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void replaceWithNewArrayListWithCapacity() {
         rewriteRun(
-          // language=java
-          java(
-            """
-              import com.google.common.collect.*;
+                // language=java
+                java(
+                        """
+                                import com.google.common.collect.*;
 
-              import java.util.ArrayList;
-              import java.util.List;
+                                import java.util.ArrayList;
+                                import java.util.List;
 
-              class Test {
-                  List<Integer> cardinalsWorldSeries = Lists.newArrayListWithCapacity(2);
-              }
-              """,
-            """
-              import java.util.ArrayList;
-              import java.util.List;
+                                class Test {
+                                    List<Integer> cardinalsWorldSeries = Lists.newArrayListWithCapacity(2);
+                                }
+                                """,
+                        """
+                                import java.util.ArrayList;
+                                import java.util.List;
 
-              class Test {
-                  List<Integer> cardinalsWorldSeries = new ArrayList<>(2);
-              }
-              """
-          )
+                                class Test {
+                                    List<Integer> cardinalsWorldSeries = new ArrayList<>(2);
+                                }
+                                """
+                )
         );
     }
 
@@ -133,28 +133,28 @@ class NoGuavaListsNewArrayListTest implements RewriteTest {
     @Test
     void showNeedForSuperVisitMethodInvocation() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import com.google.common.collect.*;
+                //language=java
+                java(
+                        """
+                                import com.google.common.collect.*;
 
-              import java.util.Collections;
-              import java.util.List;
+                                import java.util.Collections;
+                                import java.util.List;
 
-              class Test {
-                  List<Integer> cardinalsWorldSeries = Collections.unmodifiableList(Lists.newArrayList());
-              }
-              """,
-            """
-              import java.util.ArrayList;
-              import java.util.Collections;
-              import java.util.List;
+                                class Test {
+                                    List<Integer> cardinalsWorldSeries = Collections.unmodifiableList(Lists.newArrayList());
+                                }
+                                """,
+                        """
+                                import java.util.ArrayList;
+                                import java.util.Collections;
+                                import java.util.List;
 
-              class Test {
-                  List<Integer> cardinalsWorldSeries = Collections.unmodifiableList(new ArrayList<>());
-              }
-              """
-          )
+                                class Test {
+                                    List<Integer> cardinalsWorldSeries = Collections.unmodifiableList(new ArrayList<>());
+                                }
+                                """
+                )
         );
     }
 
@@ -163,18 +163,18 @@ class NoGuavaListsNewArrayListTest implements RewriteTest {
     @Test
     void noChangeNecessary() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import java.util.ArrayList;
-              import java.util.Collections;
-              import java.util.List;
+                //language=java
+                java(
+                        """
+                                import java.util.ArrayList;
+                                import java.util.Collections;
+                                import java.util.List;
 
-              class Test {
-                  List<Integer> cardinalsWorldSeries = Collections.unmodifiableList(new ArrayList<>());
-              }
-              """
-          )
+                                class Test {
+                                    List<Integer> cardinalsWorldSeries = Collections.unmodifiableList(new ArrayList<>());
+                                }
+                                """
+                )
         );
     }
 }

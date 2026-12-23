@@ -35,36 +35,36 @@ class UseIntegerValueOfTest implements RewriteTest {
     @Test
     void replacesNewIntegerWithValueOf() {
         rewriteRun(
-          java(
-            """
-              class Test {
-                  Integer i = new Integer(42);
-              }
-              """,
-            """
-              class Test {
-                  Integer i = Integer.valueOf(42);
-              }
-              """
-          )
+                java(
+                        """
+                                class Test {
+                                    Integer i = new Integer(42);
+                                }
+                                """,
+                        """
+                                class Test {
+                                    Integer i = Integer.valueOf(42);
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void replacesNewIntegerWithParseInt() {
         rewriteRun(
-          java(
-            """
-              class Test {
-                  Integer i = new Integer("42");
-              }
-              """,
-            """
-              class Test {
-                  Integer i = Integer.parseInt("42");
-              }
-              """
-          )
+                java(
+                        """
+                                class Test {
+                                    Integer i = new Integer("42");
+                                }
+                                """,
+                        """
+                                class Test {
+                                    Integer i = Integer.parseInt("42");
+                                }
+                                """
+                )
         );
     }
 }
