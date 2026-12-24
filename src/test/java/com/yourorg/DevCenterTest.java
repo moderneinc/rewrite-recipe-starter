@@ -27,21 +27,21 @@ class DevCenterTest {
     @Test
     void valid() throws Exception {
         Recipe recipe = Environment.builder()
-          .scanRuntimeClasspath("com.yourorg", "io.moderne.devcenter", "org.openrewrite.java.security")
-          .build()
-          .activateRecipes("com.yourorg.DevCenter");
+                .scanRuntimeClasspath("com.yourorg", "io.moderne.devcenter", "org.openrewrite.java.security")
+                .build()
+                .activateRecipes("com.yourorg.DevCenter");
 
         // Fails on mistakes the Moderne Platform and CLI would reject, such as two cards with the same name
         DevCenter devCenter = new DevCenter(recipe);
         devCenter.validate();
 
         assertThat(devCenter.getUpgradesAndMigrations())
-          .extracting(DevCenter.Card::getName)
-          .containsExactly(
-            "Move to Spring Boot 4.1",
-            "Move to Java 25",
-            "Move to Angular 22",
-            "Replace Guava Lists.newArrayList");
+                .extracting(DevCenter.Card::getName)
+                .containsExactly(
+                        "Move to Spring Boot 4.1",
+                        "Move to Java 25",
+                        "Move to Angular 22",
+                        "Replace Guava Lists.newArrayList");
         assertThat(devCenter.getSecurity()).isNotNull();
     }
 }

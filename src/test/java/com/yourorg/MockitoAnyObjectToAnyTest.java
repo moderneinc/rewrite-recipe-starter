@@ -32,98 +32,98 @@ class MockitoAnyObjectToAnyTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.recipe(new MockitoAnyObjectToAny())
-          .parser(JavaParser.fromJavaVersion()
-            .classpathFromResources(new InMemoryExecutionContext(), "mockito-core-1"));
+                .parser(JavaParser.fromJavaVersion()
+                        .classpathFromResources(new InMemoryExecutionContext(), "mockito-core-1"));
     }
 
     @DocumentExample
     @Test
     void staticImport() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import java.util.List;
+                //language=java
+                java(
+                        """
+                                import java.util.List;
 
-              import static org.mockito.Matchers.anyObject;
-              import static org.mockito.Mockito.verify;
+                                import static org.mockito.Matchers.anyObject;
+                                import static org.mockito.Mockito.verify;
 
-              class ListTest {
-                  void verifyAdd(List<Object> list) {
-                      verify(list).add(anyObject());
-                  }
-              }
-              """,
-            """
-              import java.util.List;
+                                class ListTest {
+                                    void verifyAdd(List<Object> list) {
+                                        verify(list).add(anyObject());
+                                    }
+                                }
+                                """,
+                        """
+                                import java.util.List;
 
-              import static org.mockito.ArgumentMatchers.any;
-              import static org.mockito.Mockito.verify;
+                                import static org.mockito.ArgumentMatchers.any;
+                                import static org.mockito.Mockito.verify;
 
-              class ListTest {
-                  void verifyAdd(List<Object> list) {
-                      verify(list).add(any());
-                  }
-              }
-              """
-          )
+                                class ListTest {
+                                    void verifyAdd(List<Object> list) {
+                                        verify(list).add(any());
+                                    }
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void qualifiedInvocation() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import org.mockito.Matchers;
-              import org.mockito.Mockito;
+                //language=java
+                java(
+                        """
+                                import org.mockito.Matchers;
+                                import org.mockito.Mockito;
 
-              import java.util.List;
+                                import java.util.List;
 
-              class ListTest {
-                  void verifyAdd(List<Object> list) {
-                      Mockito.verify(list).add(Matchers.anyObject());
-                  }
-              }
-              """,
-            """
-              import org.mockito.Mockito;
+                                class ListTest {
+                                    void verifyAdd(List<Object> list) {
+                                        Mockito.verify(list).add(Matchers.anyObject());
+                                    }
+                                }
+                                """,
+                        """
+                                import org.mockito.Mockito;
 
-              import java.util.List;
+                                import java.util.List;
 
-              import static org.mockito.ArgumentMatchers.any;
+                                import static org.mockito.ArgumentMatchers.any;
 
-              class ListTest {
-                  void verifyAdd(List<Object> list) {
-                      Mockito.verify(list).add(any());
-                  }
-              }
-              """
-          )
+                                class ListTest {
+                                    void verifyAdd(List<Object> list) {
+                                        Mockito.verify(list).add(any());
+                                    }
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void leavesMockito5Untouched() {
         rewriteRun(
-          spec -> spec.parser(JavaParser.fromJavaVersion()
-            .classpathFromResources(new InMemoryExecutionContext(), "mockito-core-5")),
-          //language=java
-          java(
-            """
-              import java.util.List;
+                spec -> spec.parser(JavaParser.fromJavaVersion()
+                        .classpathFromResources(new InMemoryExecutionContext(), "mockito-core-5")),
+                //language=java
+                java(
+                        """
+                                import java.util.List;
 
-              import static org.mockito.ArgumentMatchers.any;
-              import static org.mockito.Mockito.verify;
+                                import static org.mockito.ArgumentMatchers.any;
+                                import static org.mockito.Mockito.verify;
 
-              class ListTest {
-                  void verifyAdd(List<Object> list) {
-                      verify(list).add(any());
-                  }
-              }
-              """
-          )
+                                class ListTest {
+                                    void verifyAdd(List<Object> list) {
+                                        verify(list).add(any());
+                                    }
+                                }
+                                """
+                )
         );
     }
 }

@@ -92,8 +92,8 @@ public class GuavaListsMigration extends UpgradeMigrationCard {
                 // The methods a compilation unit calls are already indexed, so there's no need to visit its tree
                 boolean callsNewArrayList = cu.getTypesInUse().getUsedMethods().stream()
                         .anyMatch(m -> NEW_ARRAY_LIST.matches(m) ||
-                                       NEW_ARRAY_LIST_CAPACITY.matches(m) ||
-                                       NEW_ARRAY_LIST_ITERABLE.matches(m));
+                                NEW_ARRAY_LIST_CAPACITY.matches(m) ||
+                                NEW_ARRAY_LIST_ITERABLE.matches(m));
                 Measure measure = callsNewArrayList ? Measure.GuavaLists : Measure.Completed;
                 upgradesAndMigrations.insertRow(ctx, GuavaListsMigration.this, measure, measure.getName());
 
