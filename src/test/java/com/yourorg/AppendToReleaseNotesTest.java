@@ -35,17 +35,17 @@ class AppendToReleaseNotesTest implements RewriteTest {
     void editExistingReleaseNotes() {
         // When the file does already exist, we assert the content is modified as expected.
         rewriteRun(
-          text(
-            """
-              You say goodbye, I say
-              """,
-            """
-              You say goodbye, I say
-              Hello world
-              """,
-            spec -> spec.path(Path.of("RELEASE.md")
-            )
-          )
+                text(
+                        """
+                                You say goodbye, I say
+                                """,
+                        """
+                                You say goodbye, I say
+                                Hello world
+                                """,
+                        spec -> spec.path(Path.of("RELEASE.md")
+                        )
+                )
         );
     }
 
@@ -54,14 +54,14 @@ class AppendToReleaseNotesTest implements RewriteTest {
         // Notice how the before text is doesNotExist(), indicating that the file does not exist yet.
         // The after text is the content of the file after the recipe is applied.
         rewriteRun(
-          text(
-            doesNotExist(),
-            """
-              Hello world
-              """,
-            spec -> spec.path(Path.of("RELEASE.md")
-            )
-          )
+                text(
+                        doesNotExist(),
+                        """
+                                Hello world
+                                """,
+                        spec -> spec.path(Path.of("RELEASE.md")
+                        )
+                )
         );
     }
 }

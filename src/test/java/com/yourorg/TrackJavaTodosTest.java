@@ -36,27 +36,27 @@ class TrackJavaTodosTest implements RewriteTest {
     @Test
     void findTodos() {
         rewriteRun(
-          spec -> spec.dataTable(TodoCommentsReport.Row.class, rows ->
-            assertThat(rows)
-              .containsExactly(
-                new TodoCommentsReport.Row("A.java", "TODO: Have fun", "class org.openrewrite.java.tree.J$MethodDeclaration"),
-                new TodoCommentsReport.Row("A.java", "TODO: Test your code", "class org.openrewrite.java.tree.J$MethodDeclaration"),
-                new TodoCommentsReport.Row("A.java", "TODO: Learn", "class org.openrewrite.java.tree.J$Return"))),
-          //language=java
-          java(
-            """
-              class A {
-                  // TODO: Have fun
-                  /* TODO: Test your code */
-                  // Just a regular comment
-                  public String foo() {
-                    // TODO: Learn
-                    return "bar";
-                  }
-                  // Another regular comment
-              }
-              """
-          )
+                spec -> spec.dataTable(TodoCommentsReport.Row.class, rows ->
+                        assertThat(rows)
+                                .containsExactly(
+                                        new TodoCommentsReport.Row("A.java", "TODO: Have fun", "class org.openrewrite.java.tree.J$MethodDeclaration"),
+                                        new TodoCommentsReport.Row("A.java", "TODO: Test your code", "class org.openrewrite.java.tree.J$MethodDeclaration"),
+                                        new TodoCommentsReport.Row("A.java", "TODO: Learn", "class org.openrewrite.java.tree.J$Return"))),
+                //language=java
+                java(
+                        """
+                                class A {
+                                    // TODO: Have fun
+                                    /* TODO: Test your code */
+                                    // Just a regular comment
+                                    public String foo() {
+                                      // TODO: Learn
+                                      return "bar";
+                                    }
+                                    // Another regular comment
+                                }
+                                """
+                )
         );
     }
 }

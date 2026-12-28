@@ -43,35 +43,35 @@ class StringIsEmptyTest implements RewriteTest {
         // This indicates that we expect the recipe to transform the "before" code snippet into the "after" code snippet
         // If the recipe does not do this, the test will fail, and a diff will be shown
         rewriteRun(
-          //language=java
-          java(
-            """
-              class A {
-                  void test(String s, boolean b) {
-                      b = s.length() == 0;
-                      b = 0 == s.length();
-                      b = s.length() < 1;
-                      b = 1 > s.length();
-                      b = s.equals("");
-                      b = "".equals(s);
-                      b = s.isEmpty();
-                  }
-              }
-              """,
-            """
-              class A {
-                  void test(String s, boolean b) {
-                      b = s.isEmpty();
-                      b = s.isEmpty();
-                      b = s.isEmpty();
-                      b = s.isEmpty();
-                      b = s.isEmpty();
-                      b = s.isEmpty();
-                      b = s.isEmpty();
-                  }
-              }
-              """
-          )
+                //language=java
+                java(
+                        """
+                                class A {
+                                    void test(String s, boolean b) {
+                                        b = s.length() == 0;
+                                        b = 0 == s.length();
+                                        b = s.length() < 1;
+                                        b = 1 > s.length();
+                                        b = s.equals("");
+                                        b = "".equals(s);
+                                        b = s.isEmpty();
+                                    }
+                                }
+                                """,
+                        """
+                                class A {
+                                    void test(String s, boolean b) {
+                                        b = s.isEmpty();
+                                        b = s.isEmpty();
+                                        b = s.isEmpty();
+                                        b = s.isEmpty();
+                                        b = s.isEmpty();
+                                        b = s.isEmpty();
+                                        b = s.isEmpty();
+                                    }
+                                }
+                                """
+                )
         );
     }
 
@@ -81,43 +81,43 @@ class StringIsEmptyTest implements RewriteTest {
         // Take a closer look at the last two replacements to `true` and `false`.
         // Open up the generated recipe and see if you can work out why those are replaced with booleans!
         rewriteRun(
-          //language=java
-          java(
-            """
-              class A {
-                  String field;
+                //language=java
+                java(
+                        """
+                                class A {
+                                    String field;
 
-                  String methodCall() {
-                      return "Hello World";
-                  }
+                                    String methodCall() {
+                                        return "Hello World";
+                                    }
 
-                  void test(String argument) {
-                      boolean bool1 = field.length() == 0;
-                      boolean bool2 = methodCall().length() == 0;
-                      boolean bool3 = argument.length() == 0;
-                      boolean bool4 = "".length() == 0;
-                      boolean bool5 = "literal".length() == 0;
-                  }
-              }
-              """,
-            """
-              class A {
-                  String field;
+                                    void test(String argument) {
+                                        boolean bool1 = field.length() == 0;
+                                        boolean bool2 = methodCall().length() == 0;
+                                        boolean bool3 = argument.length() == 0;
+                                        boolean bool4 = "".length() == 0;
+                                        boolean bool5 = "literal".length() == 0;
+                                    }
+                                }
+                                """,
+                        """
+                                class A {
+                                    String field;
 
-                  String methodCall() {
-                      return "Hello World";
-                  }
+                                    String methodCall() {
+                                        return "Hello World";
+                                    }
 
-                  void test(String argument) {
-                      boolean bool1 = field.isEmpty();
-                      boolean bool2 = methodCall().isEmpty();
-                      boolean bool3 = argument.isEmpty();
-                      boolean bool4 = true;
-                      boolean bool5 = false;
-                  }
-              }
-              """
-          )
+                                    void test(String argument) {
+                                        boolean bool1 = field.isEmpty();
+                                        boolean bool2 = methodCall().isEmpty();
+                                        boolean bool3 = argument.isEmpty();
+                                        boolean bool4 = true;
+                                        boolean bool5 = false;
+                                    }
+                                }
+                                """
+                )
         );
     }
 
@@ -126,16 +126,16 @@ class StringIsEmptyTest implements RewriteTest {
         // Notice how we only pass in the "before" code snippet, and not the "after" code snippet
         // That indicates that we expect the recipe to do nothing in this case, and will fail if it does anything
         rewriteRun(
-          //language=java
-          java(
-            """
-              class A {
-                  void test(String s, boolean b) {
-                      b = s.isEmpty();
-                  }
-              }
-              """
-          )
+                //language=java
+                java(
+                        """
+                                class A {
+                                    void test(String s, boolean b) {
+                                        b = s.isEmpty();
+                                    }
+                                }
+                                """
+                )
         );
     }
 
@@ -144,16 +144,16 @@ class StringIsEmptyTest implements RewriteTest {
         // When a different type is used, the recipe should do nothing
         // See if you can modify the recipe to handle CharSequence as well, or create a separate recipe for it
         rewriteRun(
-          //language=java
-          java(
-            """
-              class A {
-                  void test(CharSequence s, boolean b) {
-                      b = s.length() == 0;
-                  }
-              }
-              """
-          )
+                //language=java
+                java(
+                        """
+                                class A {
+                                    void test(CharSequence s, boolean b) {
+                                        b = s.length() == 0;
+                                    }
+                                }
+                                """
+                )
         );
     }
 

@@ -30,9 +30,9 @@ public class BootstrapIntoApplication extends ScanningRecipe<BootstrapIntoApplic
     String displayName = "Merge Spring bootstrap.yml into application.yml";
 
     String description = "Merge all contents of any bootstrap.yml file into its corresponding application.yml. " +
-               "Will create an application.yml if none already exists. " +
-               "If an applicaiton.yml already exists and its values conflict with those in bootstrap.yml the values in " +
-               "bootstrap.yml are given priority.";
+            "Will create an application.yml if none already exists. " +
+            "If an applicaiton.yml already exists and its values conflict with those in bootstrap.yml the values in " +
+            "bootstrap.yml are given priority.";
 
     @Option(displayName = "Delete bootstrap",
             description = "When set to true delete the bootstrap.yml after migrating all its properties to application.yml. Default false.",
@@ -136,7 +136,7 @@ public class BootstrapIntoApplication extends ScanningRecipe<BootstrapIntoApplic
             BootstrapYaml bootstrap = sourceSetBootstrapEntry.getValue();
             Path applicationYamlPath = bootstrap.getSourcePath().resolveSibling("application.yml");
             if (!acc.sourceSetsWithExistingApplicationYaml.contains(sourceSetBootstrapEntry.getKey()) &&
-                !acc.applicationYamlPaths.contains(applicationYamlPath)) {
+                    !acc.applicationYamlPaths.contains(applicationYamlPath)) {
                 results.addAll(yp.parse(bootstrap.getContents())
                         .map(it -> (SourceFile) it.withSourcePath(applicationYamlPath))
                         .collect(toList()));

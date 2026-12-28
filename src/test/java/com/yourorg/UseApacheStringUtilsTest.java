@@ -27,57 +27,57 @@ class UseApacheStringUtilsTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.recipeFromResources("com.yourorg.UseApacheStringUtils")
-          // Notice how we only pass in `spring-core` as the classpath, but not `commons-lang3`.
-          // That's because we only need dependencies to compile the before code blocks, not the after code blocks.
-          .parser(JavaParser.fromJavaVersion().classpath("spring-core"));
+                // Notice how we only pass in `spring-core` as the classpath, but not `commons-lang3`.
+                // That's because we only need dependencies to compile the before code blocks, not the after code blocks.
+                .parser(JavaParser.fromJavaVersion().classpath("spring-core"));
     }
 
     @DocumentExample
     @Test
     void replaceContainsWhitespace() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              import org.springframework.util.StringUtils;
+                //language=java
+                java(
+                        """
+                                import org.springframework.util.StringUtils;
 
-              class A {
-                  boolean test(String s) {
-                      return StringUtils.containsWhitespace(s);
-                  }
-              }
-              """,
-            """
-              import org.apache.commons.lang3.StringUtils;
+                                class A {
+                                    boolean test(String s) {
+                                        return StringUtils.containsWhitespace(s);
+                                    }
+                                }
+                                """,
+                        """
+                                import org.apache.commons.lang3.StringUtils;
 
-              class A {
-                  boolean test(String s) {
-                      return StringUtils.containsWhitespace(s);
-                  }
-              }
-              """
-          )
+                                class A {
+                                    boolean test(String s) {
+                                        return StringUtils.containsWhitespace(s);
+                                    }
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void noChangeWhenAlreadyUsingCommonsLang3() {
         rewriteRun(
-          // By passing in `commons-lang3` as the classpath here, we ensure that the before code block compiles.
-          spec -> spec.parser(JavaParser.fromJavaVersion().classpath("commons-lang3")),
-          //language=java
-          java(
-            """
-              import org.apache.commons.lang3.StringUtils;
+                // By passing in `commons-lang3` as the classpath here, we ensure that the before code block compiles.
+                spec -> spec.parser(JavaParser.fromJavaVersion().classpath("commons-lang3")),
+                //language=java
+                java(
+                        """
+                                import org.apache.commons.lang3.StringUtils;
 
-              class A {
-                  boolean test(String s) {
-                      return StringUtils.containsWhitespace(s);
-                  }
-              }
-              """
-            // The absence of a second argument to `java` indicates that the after code block should be the same as the before code block.
-          )
+                                class A {
+                                    boolean test(String s) {
+                                        return StringUtils.containsWhitespace(s);
+                                    }
+                                }
+                                """
+                // The absence of a second argument to `java` indicates that the after code block should be the same as the before code block.
+                )
         );
     }
 }

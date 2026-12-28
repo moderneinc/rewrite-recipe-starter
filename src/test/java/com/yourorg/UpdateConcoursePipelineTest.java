@@ -29,29 +29,29 @@ class UpdateConcoursePipelineTest implements RewriteTest {
     @Test
     void updateTagFilter() {
         rewriteRun(
-          spec -> spec.recipe(new UpdateConcoursePipeline("8.2.0")),
-          //language=yaml
-          yaml(
-            """
-              ---
-              resources:
-                - name: tasks
-                  type: git
-                  source:
-                    uri: git@github.com:Example/concourse-tasks.git
-                    tag_filter: 8.1.0
-              """,
-            """
-              ---
-              resources:
-                - name: tasks
-                  type: git
-                  source:
-                    uri: git@github.com:Example/concourse-tasks.git
-                    tag_filter: 8.2.0
-              """,
-            spec -> spec.path(Path.of("ci/pipeline.yml"))
-          )
+                spec -> spec.recipe(new UpdateConcoursePipeline("8.2.0")),
+                //language=yaml
+                yaml(
+                        """
+                                ---
+                                resources:
+                                  - name: tasks
+                                    type: git
+                                    source:
+                                      uri: git@github.com:Example/concourse-tasks.git
+                                      tag_filter: 8.1.0
+                                """,
+                        """
+                                ---
+                                resources:
+                                  - name: tasks
+                                    type: git
+                                    source:
+                                      uri: git@github.com:Example/concourse-tasks.git
+                                      tag_filter: 8.2.0
+                                """,
+                        spec -> spec.path(Path.of("ci/pipeline.yml"))
+                )
         );
     }
 }

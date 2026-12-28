@@ -33,53 +33,53 @@ class ClassHierarchyTest implements RewriteTest {
     @Test
     void basic() {
         rewriteRun(
-          spec -> spec.dataTable(ClassHierarchyReport.Row.class, rows ->
-              assertThat(rows).containsExactly(new ClassHierarchyReport.Row("A", ClassHierarchyReport.Relationship.EXTENDS, "java.lang.Object"))),
-          //language=java
-          java(
-            """
-              class A {}
-              """
-          )
+                spec -> spec.dataTable(ClassHierarchyReport.Row.class, rows ->
+                        assertThat(rows).containsExactly(new ClassHierarchyReport.Row("A", ClassHierarchyReport.Relationship.EXTENDS, "java.lang.Object"))),
+                //language=java
+                java(
+                        """
+                                class A {}
+                                """
+                )
         );
     }
 
     @Test
     void bExtendsA() {
         rewriteRun(
-          spec -> spec.dataTable(ClassHierarchyReport.Row.class, rows ->
-              assertThat(rows).containsExactly(
-                new ClassHierarchyReport.Row("A", ClassHierarchyReport.Relationship.EXTENDS, "java.lang.Object"),
-                new ClassHierarchyReport.Row("B", ClassHierarchyReport.Relationship.EXTENDS, "A"))),
-          //language=java
-          java(
-            """
-              class A {}
-              """
-          ),
-          //language=java
-          java(
-            """
-              class B extends A {}
-              """
-          )
+                spec -> spec.dataTable(ClassHierarchyReport.Row.class, rows ->
+                        assertThat(rows).containsExactly(
+                                new ClassHierarchyReport.Row("A", ClassHierarchyReport.Relationship.EXTENDS, "java.lang.Object"),
+                                new ClassHierarchyReport.Row("B", ClassHierarchyReport.Relationship.EXTENDS, "A"))),
+                //language=java
+                java(
+                        """
+                                class A {}
+                                """
+                ),
+                //language=java
+                java(
+                        """
+                                class B extends A {}
+                                """
+                )
         );
     }
 
     @Test
     void interfaceRelationship() {
         rewriteRun(
-          spec -> spec.dataTable(ClassHierarchyReport.Row.class, rows ->
-              assertThat(rows).containsExactly(
-                new ClassHierarchyReport.Row("A", ClassHierarchyReport.Relationship.EXTENDS, "java.lang.Object"),
-                new ClassHierarchyReport.Row("A", ClassHierarchyReport.Relationship.IMPLEMENTS, "java.io.Serializable"))),
-          // language=java
-          java(
-            """
-              import java.io.Serializable;
-              class A implements Serializable {}
-              """
-          )
+                spec -> spec.dataTable(ClassHierarchyReport.Row.class, rows ->
+                        assertThat(rows).containsExactly(
+                                new ClassHierarchyReport.Row("A", ClassHierarchyReport.Relationship.EXTENDS, "java.lang.Object"),
+                                new ClassHierarchyReport.Row("A", ClassHierarchyReport.Relationship.IMPLEMENTS, "java.io.Serializable"))),
+                // language=java
+                java(
+                        """
+                                import java.io.Serializable;
+                                class A implements Serializable {}
+                                """
+                )
         );
     }
 }
